@@ -13056,6 +13056,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 386427734}
     - target: {fileID: 3633008926477511590, guid: c52547b925b1cb54fbbe686de7c6ba98, type: 3}
+      propertyPath: wayPoints.Array.size
+      value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 3633008926477511590, guid: c52547b925b1cb54fbbe686de7c6ba98, type: 3}
       propertyPath: 'wayPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1435460046}
