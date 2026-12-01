@@ -40,6 +40,7 @@ public class Enemy : MonoBehaviour
       {
         GameManager gm = FindFirstObjectByType<GameManager>(); // THIS RIGHT HERE SUCKS AND SEARCHES THE ENTIRE SCENE OVER AND OVER; FIX WHEN NOT LAZY
         gm.TakeDamage(damage);
+        gm.EnemyDied(currencyValue);
         Destroy(gameObject); // TEMP DESTRUCTION TO NOT FILL SCREEN WITH SHITE; PROBABLY GONNA BE PERMANANT BECAUSE WHY NOT
       }
     }
@@ -57,7 +58,8 @@ public class Enemy : MonoBehaviour
     // Check if this should get cooked
     if (currentHealth <= 0.0f) {
       GameManager gm = FindFirstObjectByType<GameManager>(); // THIS STILL SUCKS WHY AM I PUTTING IT HERE AGAIN???
-      gm.UpdateCurrency(currencyValue);
+      gm.EnemyDied(currencyValue);
+
       Destroy(gameObject);
     }
   }
