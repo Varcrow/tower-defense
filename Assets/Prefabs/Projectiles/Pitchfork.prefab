@@ -103,4 +103,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa65fe4c9a978d1428dd30a7c4d5ff37, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
-  speed: 6
+  speed: 10
+  spinProjectile: 0
+  rotationSpeed: 180
+  rotationOffset: -90

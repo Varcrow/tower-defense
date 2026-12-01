@@ -2,16 +2,13 @@ using UnityEngine;
 
 public class TowerButton : MonoBehaviour
 {
+    [Header("Tower Settings")]
     public GameObject towerPrefab;
+    public int towerCost = 20;
 
     public void SelectTower()
     {
-        if (towerPrefab == null)
-        {
-            Debug.LogWarning("No tower prefab assigned to this button!");
-            return;
-        }
-
-        TowerSelectionManager.Instance.SelectTower(towerPrefab);
+        TowerSelectionManager.Instance.selectedTowerPrefab = towerPrefab;
+        TowerSelectionManager.Instance.selectedTowerCost = towerCost;
     }
 }

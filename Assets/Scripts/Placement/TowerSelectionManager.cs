@@ -5,6 +5,8 @@ public class TowerSelectionManager : MonoBehaviour
     public static TowerSelectionManager Instance;
 
     public GameObject selectedTowerPrefab;
+    public int selectedTowerCost;
+
 
     private void Awake()
     {
