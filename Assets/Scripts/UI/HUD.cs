@@ -7,6 +7,7 @@ public class HUD : MonoBehaviour
   [Header("HUD Components")]
   public TMP_Text currencyText;
   public Image fill;
+  public Button startWaveButton;
 
   public void SetCurrency(int value)
   {
