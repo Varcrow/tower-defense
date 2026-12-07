@@ -53,6 +53,7 @@ public class GameManager : MonoBehaviour
     currentCurrency = startingCurrency;
     hud.SetCurrency(currentCurrency);
     hud.SetHealth(currentHealth, maxHealth);
+    hud.SetWave(1, waves.Length);
     hud.startWaveButton.onClick.AddListener(StartWave);
   }
 
@@ -132,6 +133,7 @@ public class GameManager : MonoBehaviour
   {
     currentWave++;
     StopCoroutine(currencyRoutine);
+    hud.SetWave(currentWave + 1, waves.Length);
     hud.startWaveButton.interactable = true;
   }
 
