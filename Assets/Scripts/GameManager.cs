@@ -68,8 +68,7 @@ public class GameManager : MonoBehaviour
 
     if (currentHealth <= 0)
     {
-      // TODO: GAME OVER LOGIC HERE
-      Debug.Log("Game is over");
+      GameOver();
     }
   }
 
@@ -133,8 +132,13 @@ public class GameManager : MonoBehaviour
   {
     currentWave++;
     StopCoroutine(currencyRoutine);
-    hud.SetWave(currentWave + 1, waves.Length);
-    hud.startWaveButton.interactable = true;
+
+    if (currentWave >= waves.Length) {
+      GameWin();
+    } else {
+      hud.SetWave(currentWave + 1, waves.Length);
+      hud.startWaveButton.interactable = true;
+    }
   }
 
   // ===== ENEMY SPAWNING / DYING
@@ -168,5 +172,22 @@ public class GameManager : MonoBehaviour
     {
       StopWave();
     }
+  }
+
+  // ===== GAME STATES =====
+
+  void GameOver()
+  {
+    // Game over logic here
+  }
+
+  void GameWin()
+  {
+    // Game win logic here
+  }
+
+  void Pause()
+  {
+    // Pause logic here
   }
 }
