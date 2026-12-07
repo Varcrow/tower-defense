@@ -41,6 +41,10 @@ public class GameManager : MonoBehaviour
   [Header("Waypoints")]
   public Transform[] wayPoints;
 
+  // For timescale stuff
+  private readonly float[] SpeedOptions = { 1f, 2f, 3f };
+  private int speedIndex = 0;
+
   private float currentHealth;
   private int currentCurrency;
   private int currentWave = 0;
@@ -55,6 +59,11 @@ public class GameManager : MonoBehaviour
     hud.SetHealth(currentHealth, maxHealth);
     hud.SetWave(1, waves.Length);
     hud.startWaveButton.onClick.AddListener(StartWave);
+    hud.speedButton.onClick.AddListener(UpdateSpeed);
+  }
+
+  void OnDestroy() {
+    Time.timeScale = 1f; // This needs to be here because Time.timeScale persist through scenes
   }
 
   // ===== HEALTH =====
@@ -174,6 +183,14 @@ public class GameManager : MonoBehaviour
     }
   }
 
+  // ===== TIME SCALE =====
+
+  void UpdateSpeed() {
+    speedIndex = (speedIndex + 1) % SpeedOptions.Length;
+    Time.timeScale = SpeedOptions[speedIndex];
+    hud.SetSpeedLabel(SpeedOptions[speedIndex]);
+  }
+
   // ===== GAME STATES =====
 
   void GameOver()
@@ -190,4 +207,5 @@ public class GameManager : MonoBehaviour
   {
     // Pause logic here
   }
+
 }

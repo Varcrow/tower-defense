@@ -9,6 +9,8 @@ public class HUD : MonoBehaviour
   public TMP_Text waveCountText;
   public Image fill;
   public Button startWaveButton;
+  public Button speedButton;
+  public TMP_Text speedButtonText;
 
   public void SetCurrency(int value)
   {
@@ -20,7 +22,12 @@ public class HUD : MonoBehaviour
     fill.fillAmount = current / max;
   }
 
-  public void SetWave(int currentWave, int maxWaves) {
-    waveCountText.text = currentWave.ToString() + " / " + maxWaves.ToString();
+  public void SetWave(int currentWave, int maxWaves)
+  {
+    waveCountText.text = $"{currentWave} / {maxWaves}";
+  }
+
+  public void SetSpeedLabel(float speed) {
+    speedButtonText.text = $"{speed}x";
   }
 }
