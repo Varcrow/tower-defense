@@ -40,7 +40,7 @@ public class Enemy : MonoBehaviour
       {
         GameManager gm = FindFirstObjectByType<GameManager>(); // THIS RIGHT HERE SUCKS AND SEARCHES THE ENTIRE SCENE OVER AND OVER; FIX WHEN NOT LAZY
         gm.TakeDamage(damage);
-        gm.EnemyDied(currencyValue);
+        gm.EnemyDied(0); // Pass in 0 here since enemy shouldnt give currency
         Destroy(gameObject); // TEMP DESTRUCTION TO NOT FILL SCREEN WITH SHITE; PROBABLY GONNA BE PERMANANT BECAUSE WHY NOT
       }
     }
