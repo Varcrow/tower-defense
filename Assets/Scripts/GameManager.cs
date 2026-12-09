@@ -19,6 +19,10 @@ public class WaveData
 //        EnemyDied() from here to decrease that number
 public class GameManager : MonoBehaviour
 {
+  [SerializeField] private WinScreen winScreen;
+  [SerializeField] private LoseScreen loseScreen;
+
+
   [Header("Base Game Attributes")]
   public float maxHealth = 50.0f;
   public int startingCurrency = 20;
@@ -195,12 +199,12 @@ public class GameManager : MonoBehaviour
 
   void GameOver()
   {
-    // Game over logic here
+    loseScreen.Show();
   }
 
   void GameWin()
   {
-    // Game win logic here
+    winScreen.Show();
   }
 
   void Pause()
