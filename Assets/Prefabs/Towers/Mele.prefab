@@ -14,11 +14,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2773563023369781892, guid: 05a125fc25457ac41aad931e492af29b, type: 3}
       propertyPath: attackSpeed
-      value: 1
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 2773563023369781892, guid: 05a125fc25457ac41aad931e492af29b, type: 3}
       propertyPath: attackDamage
-      value: 2.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5346588743858617211, guid: 05a125fc25457ac41aad931e492af29b, type: 3}
       propertyPath: m_SortingLayer

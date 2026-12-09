@@ -284,8 +284,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerAttack
   attackRange: 7
-  attackDamage: 1
-  attackSpeed: 5
+  attackDamage: 3
+  attackSpeed: 0.5
   attackType: 1
   projectilePrefab: {fileID: 5433906208453075466, guid: 3f78b2b68e521d349850eb88ebf392e6, type: 3}
   firePoint: {fileID: 1949229229011868224}
