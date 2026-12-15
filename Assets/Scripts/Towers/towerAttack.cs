@@ -8,6 +8,11 @@ public class TowerAttack : MonoBehaviour
         Ranged
     }
 
+    [Header("Attack Sound")]
+    public AudioClip attackSound;
+
+    private AudioSource audioSource;
+
     [Header("Tower Stats")]
     public float attackRange = 3f;
     public float attackDamage = 10f;
@@ -69,6 +74,13 @@ public class TowerAttack : MonoBehaviour
                 RangedAttack();
             }
 
+            // Play sound only when the tower attacks
+            if (attackSound != null && audioSource != null)
+            {
+                audioSource.PlayOneShot(attackSound);
+            }
+
+            // Reset the attack timer
             attackTimer = 1f / attackSpeed;
         }
     }
@@ -104,4 +116,10 @@ public class TowerAttack : MonoBehaviour
             projectile.SetTarget(currentTarget, attackDamage);
         }
     }
+
+    private void Awake()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
+
 }
